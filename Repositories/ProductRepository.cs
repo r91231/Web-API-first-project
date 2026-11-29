@@ -16,7 +16,7 @@ namespace Repositories
         }
         public async Task<IEnumerable<ProductsDb>> GetProducts(string? name, string? desc, int?[] categoriesId, int? minPrice, int? maxPrice, int position, int skip)
         {
-            var query = _context.ProductsDbs.Where(product =>
+            var query = _context.ProductsDbs.Include(product => product.Category).Where(product =>
             (name ==null || product.ProductName.Contains(name))
             && (desc == null || product.Description.Contains(desc))
             && (categoriesId.Length==0 ||  categoriesId.Contains(product.CategoryId))
@@ -29,7 +29,7 @@ namespace Repositories
         }
         public async Task<ProductsDb> GetProduct(int id)
         {
-            ProductsDb product = _context.ProductsDbs.Where(p => p.Id == id).FirstOrDefault();
+            ProductsDb product = _context.ProductsDbs.Include(product => product.Category).Where(p => p.Id == id).FirstOrDefault();
             return product;
         }
     }

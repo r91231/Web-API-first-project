@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="DTOs/DTOs.csproj" Id="ffeda5d7-b6d7-4dc4-84ad-8f9dba789479" />
   <Project Path="Entities/Entities.csproj" Id="33001aa8-32e5-4d05-bd7e-4b419eea102d" />
   <Project Path="Repositories/Repositories.csproj" Id="c7a22735-349e-4d3a-bbb2-8e4c46012cfc" />
   <Project Path="Service/Services.csproj" Id="324b5862-7d21-4c5a-87bc-a81ba54b85f8" />

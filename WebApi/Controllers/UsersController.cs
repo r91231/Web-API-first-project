@@ -2,6 +2,8 @@
 using System.Text.Json;
 using Services;
 using Entities;
+using AutoMapper;
+using DTOs;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace WebApi.Controllers
@@ -14,12 +16,14 @@ namespace WebApi.Controllers
         private IStrongPasswordService _passwordService;
         private IConfiguration _configuration;
         private readonly ILogger<UsersController> _logger;
-        public UsersController(IUserService usersService, IStrongPasswordService passwordService,IConfiguration configuration,ILogger<UsersController> logger)
+        private readonly IMapper _mapper;
+        public UsersController(IUserService usersService, IStrongPasswordService passwordService,IConfiguration configuration,ILogger<UsersController> logger,IMapper mapper)
         {
             _usersService = usersService;
             _passwordService = passwordService;
             _configuration = configuration;
             _logger = logger;
+            _mapper = mapper;
         }
 
         //GET: api/<UsersController>
@@ -38,14 +42,16 @@ namespace WebApi.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
-        public async Task<ActionResult<User>> Post([FromBody] User user)
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserDTORequest userDTORequest)
         {
+            User user = _mapper.Map<UserDTORequest, User>(userDTORequest);
             int score = int.Parse(_configuration["StrongPasswordScore:Developer"]);
             if (_passwordService.GetStrongPassword(user.Password).Score > (score!=null?score:4))
             {
                 user = await _usersService.AddUser(user);
                 _logger.LogInformation($"--Added User number {user.Id}, with email {user.Email}, with name {user.FirstName} {user.LastName}--");
-                return CreatedAtAction(nameof(Get), new { id = user.Id }, user);
+                UserDTOResponse userDTO = _mapper.Map<User, UserDTOResponse>(user);
+                return CreatedAtAction(nameof(Get), new { id = user.Id }, userDTO);
             }
             else
             {
@@ -55,19 +61,22 @@ namespace WebApi.Controllers
         }
 
         [HttpPost("LogIn")]
-        public async Task<ActionResult<User>> Post([FromBody] LogInUser logInUser)
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] LogInUserDTO logInDTO)
         {
+            LogInUser logInUser = _mapper.Map<LogInUserDTO, LogInUser>(logInDTO);
             var user = await _usersService.GetUser(logInUser);
             if(user == null)
                 return NoContent();
             _logger.LogInformation($"--Login attemped User, with email {logInUser.Email}--");
-            return Ok(user);
+            UserDTOResponse userDTO = _mapper.Map<User, UserDTOResponse>(user);
+            return Ok(userDTO);
         }
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public async Task<ActionResult> Put(int id, [FromBody] User updateUserDetails)
+        public async Task<ActionResult> Put(int id, [FromBody] UserDTORequest userDTORequest)
         {
+            User updateUserDetails = _mapper.Map<UserDTORequest, User>(userDTORequest);
             if (_passwordService.GetStrongPassword(updateUserDetails.Password).Score >2)
             {
                 await _usersService.UpdateUser(id, updateUserDetails);

@@ -21,7 +21,7 @@ builder.Services.AddDbContext<StoreDBContext>
     (options => options.UseSqlServer(builder.Configuration.GetConnectionString
     ("Home")), ServiceLifetime.Transient);
 builder.Host.UseNLog();
-
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 var app = builder.Build();
 app.Logger.LogInformation("");
 app.UseStaticFiles();
