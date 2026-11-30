@@ -26,12 +26,6 @@ namespace WebApi.Controllers
             _mapper = mapper;
         }
 
-        //GET: api/<UsersController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "Ruti", "Tamar", "Dasi" };
-        }
 
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
@@ -42,9 +36,9 @@ namespace WebApi.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
-        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserDTORequest userDTORequest)
+        public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserDTO userDTORequest)
         {
-            User user = _mapper.Map<UserDTORequest, User>(userDTORequest);
+            User user = _mapper.Map<UserDTO, User>(userDTORequest);
             int score = int.Parse(_configuration["StrongPasswordScore:Developer"]);
             if (_passwordService.GetStrongPassword(user.Password).Score > (score!=null?score:4))
             {
@@ -74,9 +68,9 @@ namespace WebApi.Controllers
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public async Task<ActionResult> Put(int id, [FromBody] UserDTORequest userDTORequest)
+        public async Task<ActionResult> Put(int id, [FromBody] UserDTO userDTORequest)
         {
-            User updateUserDetails = _mapper.Map<UserDTORequest, User>(userDTORequest);
+            User updateUserDetails = _mapper.Map<UserDTO, User>(userDTORequest);
             if (_passwordService.GetStrongPassword(updateUserDetails.Password).Score >2)
             {
                 await _usersService.UpdateUser(id, updateUserDetails);
@@ -88,12 +82,6 @@ namespace WebApi.Controllers
                 return BadRequest();
             }
             
-        }
-
-        // DELETE api/<UsersController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }

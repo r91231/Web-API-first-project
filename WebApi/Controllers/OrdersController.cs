@@ -37,26 +37,15 @@ namespace WebApi.Controllers
 
         // POST api/<OrdersController>
         [HttpPost]
-        public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] Order order)
+        public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] OrderDTORequest orderDTORequest)
         {
+            Order order = _mapper.Map<Order>(orderDTORequest);
             Order post = await _orderService.AddOrder(order);
             if (post == null)
                 return BadRequest();
             _logger.LogInformation($"--Added Order number {order.Id} by {order.UserId}--");
-            OrderDTOResponse orderDTOResponse = _mapper.Map<Order,OrderDTOResponse>(post);
+            OrderDTOResponse orderDTOResponse = _mapper.Map<Order, OrderDTOResponse>(post);
             return CreatedAtAction(nameof(Get), new { id = order.Id }, orderDTOResponse);
-        }
-
-        // PUT api/<OrdersController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<OrdersController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }

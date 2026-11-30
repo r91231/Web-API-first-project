@@ -27,7 +27,7 @@ namespace WebApi.Controllers
             IEnumerable<ProductsDb> products = await _productService.GetProducts(name,desc,categoriesId,minPrice,maxPrice,position,skip);
             if(products == null)
                 return NotFound();
-            IEnumerable<ProductDTO> productDTOs = _mapper.Map<IEnumerable<ProductsDb>, IEnumerable<ProductDTO>>(products);
+            IEnumerable<ProductDTO> productDTOs = _mapper.Map<IEnumerable<ProductDTO>>(products);
             return Ok(productDTOs);
         }
 
@@ -40,25 +40,6 @@ namespace WebApi.Controllers
                 return NotFound();
             ProductDTO productDTO = _mapper.Map<ProductsDb, ProductDTO>(product);
             return Ok(product);
-        }
-
-        // POST api/<ProductController>
-        [HttpPost]
-        public void Post([FromBody] string value)
-        {
-
-        }
-
-        // PUT api/<ProductController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<ProductController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }
