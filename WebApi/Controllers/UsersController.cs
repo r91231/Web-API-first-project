@@ -29,6 +29,8 @@ namespace WebApi.Controllers
 
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
+        //Why isn't it implemented? It should read the user with this id from the database and return it (or NotFound / NoContent)
+        //The assignment asks all functions to use async/await: return Task<ActionResult<UserDTOResponse>> instead of string
         public string Get(int id)
         {
             return "value";
@@ -36,6 +38,7 @@ namespace WebApi.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
+        //Why does the app say Email, FirstName and LastName are required? Check that the UserDTO receives the values from the request body
         public async Task<ActionResult<UserDTOResponse>> Post([FromBody] UserDTO userDTORequest)
         {
             User user = _mapper.Map<UserDTO, User>(userDTORequest);
@@ -55,6 +58,7 @@ namespace WebApi.Controllers
         }
 
         [HttpPost("LogIn")]
+        //Why does the app say Email is required on login? Check how the login DTO receives the email from the request body
         public async Task<ActionResult<UserDTOResponse>> Post([FromBody] LogInUserDTO logInDTO)
         {
             LogInUser logInUser = _mapper.Map<LogInUserDTO, LogInUser>(logInDTO);
