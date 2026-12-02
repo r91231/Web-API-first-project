@@ -1182,3 +1182,263 @@
 2026-11-30 20:14:22.3268 Info Registered target NLog.MailKit.MailTarget(Name=email)
 2026-11-30 20:14:22.3474 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
 2026-11-30 20:14:22.3704 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 19:40:35.6864 Info Loading assembly name: NLog.MailKit
+2026-12-02 19:40:35.9095 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 19:40:35.9971 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 19:40:36.0769 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 19:40:36.1007 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 19:40:36.1205 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 19:40:36.1446 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 19:40:36.1660 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 19:40:36.1918 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 19:40:36.9152 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 19:40:36.9503 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 19:40:37.0550 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:08:50.6986 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:08:50.8028 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:08:50.8448 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:08:50.8771 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:08:50.8963 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:08:50.9191 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:08:50.9512 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:08:50.9716 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:08:50.9942 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:08:51.7579 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:08:51.8086 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:08:51.9323 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:11:43.7011 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:11:43.7356 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:11:43.7639 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:11:43.7913 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:11:43.8077 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:11:43.8077 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:11:43.8299 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:11:43.8417 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:11:43.8574 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:11:43.8847 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:11:43.9027 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:11:43.9527 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:16:51.6914 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:16:51.7219 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:16:51.7507 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:16:51.7803 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:16:51.7918 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:16:51.8069 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:16:51.8069 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:16:51.8290 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:16:51.8409 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:16:51.8679 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:16:51.8956 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:16:51.9408 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:21:54.2649 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:21:54.2938 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:21:54.3212 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:21:54.3503 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:21:54.3607 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:21:54.3718 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:21:54.3859 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:21:54.3859 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:21:54.4097 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:21:54.4314 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:21:54.4546 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:21:54.4795 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:22:40.3229 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:22:40.3453 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:22:40.3726 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:22:40.3995 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:22:40.3995 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:22:40.4226 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:22:40.4528 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:22:40.4648 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:22:40.4775 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:22:40.4966 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:22:40.5238 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:22:40.5626 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:24:09.4623 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:24:09.4924 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:24:09.5189 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:24:09.5402 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:24:09.5402 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:24:09.5607 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:24:09.5708 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:24:09.5708 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:24:09.5964 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:24:09.6206 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:24:09.6363 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:24:09.6677 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:26:04.2984 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:26:04.3658 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:26:04.4002 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:26:04.4346 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:26:04.4500 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:26:04.4641 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:26:04.4641 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:26:04.4884 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:26:04.5008 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:26:04.5249 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:26:04.5497 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:26:04.5924 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:27:23.4891 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:27:23.5338 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:27:23.5840 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:27:23.6303 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:27:23.6537 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:27:23.6738 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:27:23.6946 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:27:23.7138 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:27:23.7381 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:27:23.7991 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:27:23.8380 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:27:23.9332 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:27:53.8362 Error MailTarget(Name=email): Error sending mail. Exception: MailKit.Net.Smtp.SmtpProtocolException: The SMTP server has unexpectedly disconnected: 5.7.9 Please log in with your web browser and then try again. For more
+5.7.9 information, go to
+5.7.9  https://support.google.com/mail/?p=WebLoginRequired ffacd0b85a97d-4ab6bb989b3sm78656772f8f.51 - gsmtp
+   at MailKit.Net.Smtp.SmtpStream.ReadAhead(CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpStream.ReadResponse(CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpStream.SendCommand(String command, CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpClient.SendCommandInternal(String command, CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpClient.Authenticate(Encoding encoding, ICredentials credentials, CancellationToken cancellationToken)
+   at MailKit.MailService.Authenticate(Encoding encoding, String userName, String password, CancellationToken cancellationToken)
+   at MailKit.MailService.Authenticate(String userName, String password, CancellationToken cancellationToken)
+   at NLog.MailKit.MailTarget.SendMailMessage(MimeMessage message, LogEventInfo lastEvent)
+   at NLog.MailKit.MailTarget.ProcessSingleMailMessage(IEnumerable`1 events)
+2026-12-02 20:31:52.6514 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:31:52.6847 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:31:52.7202 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:31:52.7506 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:31:52.7625 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:31:52.7753 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:31:52.7753 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:31:52.8026 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:31:52.8184 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:31:52.8376 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:31:52.8593 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:31:52.8987 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:32:21.1434 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:32:21.1686 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:32:21.1977 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:32:21.2218 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:32:21.2359 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:32:21.2493 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:32:21.2611 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:32:21.2736 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:32:21.2736 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:32:21.3062 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:32:21.3320 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:32:21.3679 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:32:45.4821 Error MailTarget(Name=email): Error sending mail. Exception: MailKit.Net.Smtp.SmtpProtocolException: The SMTP server has unexpectedly disconnected: 5.7.9 Please log in with your web browser and then try again. For more
+5.7.9 information, go to
+5.7.9  https://support.google.com/mail/?p=WebLoginRequired ffacd0b85a97d-4ab6a68048esm82995380f8f.29 - gsmtp
+   at MailKit.Net.Smtp.SmtpStream.ReadAhead(CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpStream.ReadResponse(CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpStream.SendCommand(String command, CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpClient.SendCommandInternal(String command, CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpClient.Authenticate(Encoding encoding, ICredentials credentials, CancellationToken cancellationToken)
+   at MailKit.MailService.Authenticate(Encoding encoding, String userName, String password, CancellationToken cancellationToken)
+   at MailKit.MailService.Authenticate(String userName, String password, CancellationToken cancellationToken)
+   at NLog.MailKit.MailTarget.SendMailMessage(MimeMessage message, LogEventInfo lastEvent)
+   at NLog.MailKit.MailTarget.ProcessSingleMailMessage(IEnumerable`1 events)
+2026-12-02 20:33:19.2295 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:33:19.2551 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:33:19.2881 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:33:19.3171 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:33:19.3323 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:33:19.3449 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:33:19.3611 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:33:19.3798 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:33:19.3954 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:33:19.4336 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:33:19.4555 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:33:19.5111 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:34:42.6322 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:34:42.6610 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:34:42.6905 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:34:42.7161 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:34:42.7278 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:34:42.7278 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:34:42.7536 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:34:42.7653 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:34:42.7769 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:34:42.7963 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:34:42.8195 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:34:42.8537 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:36:41.6405 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:36:41.6685 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:36:41.6969 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:36:41.7249 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:36:41.7355 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:36:41.7467 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:36:41.7612 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:36:41.7612 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:36:41.7879 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:36:41.8060 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:36:41.8309 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:36:41.8678 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:57:55.2197 Info Loading assembly name: NLog.MailKit
+2026-12-02 20:57:55.2461 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 20:57:55.2693 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 20:57:55.2961 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:57:55.3048 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:57:55.3048 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:57:55.3222 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:57:55.3222 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 20:57:55.3424 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 20:57:55.3574 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 20:57:55.3807 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 20:57:55.4005 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config
+2026-12-02 20:58:19.6231 Error MailTarget(Name=email): Error sending mail. Exception: MailKit.Net.Smtp.SmtpProtocolException: The SMTP server has unexpectedly disconnected: 5.7.9 Please log in with your web browser and then try again. For more
+5.7.9 information, go to
+5.7.9  https://support.google.com/mail/?p=WebLoginRequired 5b1f17b1804b1-4bbe00890f4sm7895625e9.8 - gsmtp
+   at MailKit.Net.Smtp.SmtpStream.ReadAhead(CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpStream.ReadResponse(CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpStream.SendCommand(String command, CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpClient.SendCommandInternal(String command, CancellationToken cancellationToken)
+   at MailKit.Net.Smtp.SmtpClient.Authenticate(Encoding encoding, ICredentials credentials, CancellationToken cancellationToken)
+   at MailKit.MailService.Authenticate(Encoding encoding, String userName, String password, CancellationToken cancellationToken)
+   at MailKit.MailService.Authenticate(String userName, String password, CancellationToken cancellationToken)
+   at NLog.MailKit.MailTarget.SendMailMessage(MimeMessage message, LogEventInfo lastEvent)
+   at NLog.MailKit.MailTarget.ProcessSingleMailMessage(IEnumerable`1 events)
+2026-12-02 21:11:35.2025 Info Loading assembly name: NLog.MailKit
+2026-12-02 21:11:35.4256 Info NLog.MailKit, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.1.6.0. Product version: 6.1.6+1b1d0f5fc178a79715058443d75497eeb397984f. GlobalAssemblyCache: False
+2026-12-02 21:11:35.5131 Error Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included. Exception: NLog.NLogConfigurationException: Failed to create Layout with unknown type-alias: 'TxtLayout' - Verify type-alias and check extension is included.
+   at NLog.Config.FactoryExtensions.CreateInstance[TBaseType](IFactory`1 factory, String typeAlias)
+   at NLog.Config.LoggingConfigurationParser.FactoryCreateInstance[T](String typeName, IFactory`1 factory)
+2026-12-02 21:11:35.5796 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 21:11:35.6100 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 21:11:35.6368 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 21:11:35.6650 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 21:11:35.6909 Warn Error has been raised. Exception: NLog.NLogConfigurationException: 'SimpleLayout' cannot assign unknown property 'attribute' in section 'layout'
+2026-12-02 21:11:35.7182 Info Registered target NLog.Targets.FileTarget(Name=mylogfile)
+2026-12-02 21:11:36.5945 Info Registered target NLog.MailKit.MailTarget(Name=email)
+2026-12-02 21:11:36.6473 Info NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 6.2.2.5975. Product version: 6.2.2+d9ebf823ee8ba54977c336709928a96ea58c6259. GlobalAssemblyCache: False
+2026-12-02 21:11:36.7773 Info Configuration initialized: TargetNames=mylogfile, email, ConfigItems=43, AutoReload=true, FilePath=D:\יד\API\WebApi\WebApi\nlog.config

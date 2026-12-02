@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using Entities;
 using Microsoft.EntityFrameworkCore;
-
 namespace Repositories
 {
     public class ProductRepository : IProductRepository
@@ -29,7 +28,7 @@ namespace Repositories
         }
         public async Task<ProductsDb> GetProduct(int id)
         {
-            ProductsDb product = _context.ProductsDbs.Include(product => product.Category).Where(p => p.Id == id).FirstOrDefault();
+            ProductsDb product = await _context.ProductsDbs.Include(product=>product.Category).FirstOrDefaultAsync(p=>p.Id==id);
             return product;
         }
     }

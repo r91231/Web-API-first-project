@@ -1,6 +1,5 @@
 ﻿using Entities;
 using Repositories;
-using System.Text.Json;     
 
 namespace Services
 {
@@ -14,6 +13,10 @@ namespace Services
         public async Task<User> AddUser(User user)
         {
             return await _userRepository.AddUser(user);
+        }
+        public async Task<User> GetUser(int id)
+        {
+            return await _userRepository.GetUser(id);
         }
         public async Task<User> GetUser(LogInUser logInUser)
         {

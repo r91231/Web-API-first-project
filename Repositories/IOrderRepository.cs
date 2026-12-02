@@ -8,5 +8,6 @@ namespace Repositories
     public interface IOrderRepository
     {
         Task<Order> AddOrder(Order order);
+        Task<Order> GetOrder(int id);
     }
 }

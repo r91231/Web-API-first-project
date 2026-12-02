@@ -1,6 +1,5 @@
 ﻿using Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Runtime.ConstrainedExecution;
 namespace Repositories
 {
     public class UserRepository:IUserRepository
@@ -13,14 +12,17 @@ namespace Repositories
         }
         public async Task<User> AddUser(User user)
         {
-            _context.Users.AddAsync(user);
+            await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
             return user;
         }
-
-        public Task<User> GetUser(LogInUser logInUser)
+        public async Task<User> GetUser(int id)
         {
-            return _context.Users.FirstOrDefaultAsync(u => u.Email == logInUser.Email && u.Password == logInUser.Password);
+            return await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
+        }
+        public async Task<User> GetUser(LogInUser logInUser)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == logInUser.Email && u.Password == logInUser.Password);
         }
 
         public async Task UpdateUser(int id, User updateUserDetails)
