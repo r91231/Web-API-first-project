@@ -30,10 +30,12 @@ namespace WebApi.Controllers
 
         // GET api/<OrdersController>/5
         [HttpGet("{id}")]
-        public async Task<OrderDTOResponse> Get(int id)
+        public async Task<ActionResult<OrderDTOResponse>> Get([FromQuery]int id)
         {
             Order order = await _orderService.GetOrder(id);
-            return _mapper.Map<OrderDTOResponse>(order);
+            if(order==null)
+                return NoContent();
+            return Ok(_mapper.Map<OrderDTOResponse>(order));
         }
 
         // POST api/<OrdersController>

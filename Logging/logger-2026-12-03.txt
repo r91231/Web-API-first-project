@@ -1,0 +1,6 @@
+2026-12-03 18:46:07.8712|INFO|WebApi|
+2026-12-03 18:46:08.5682|WARN|Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware|Failed to determine the https port for redirect.
+2026-12-03 18:47:17.1367|INFO|WebApi|
+2026-12-03 18:47:17.5308|WARN|Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware|Failed to determine the https port for redirect.
+2026-12-03 18:47:48.9099|INFO|WebApi|
+2026-12-03 18:47:49.1458|WARN|Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware|Failed to determine the https port for redirect.
