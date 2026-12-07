@@ -28,10 +28,6 @@ public partial class StoreDBContext : DbContext
     public virtual DbSet<ProductsDb> ProductsDbs { get; set; }
     public virtual DbSet<User> Users { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DESKTOP-JC2M436;Initial Catalog=StoreDB;Integrated Security=True;Trust Server Certificate=True");
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
 
@@ -68,6 +64,11 @@ public partial class StoreDBContext : DbContext
                 .HasColumnType("money")
                 .HasColumnName("Total_Sum");
             entity.Property(e => e.UserId).HasColumnName("User_Id");
+
+            entity.HasOne<User>().WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Orders_Users");
         });
 
         modelBuilder.Entity<OrderItem>(entity =>

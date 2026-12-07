@@ -2,184 +2,44 @@
   "$schema": "https://github.com/Azure/data-api-builder/releases/download/v2.1.7/dab.draft.schema.json",
   "data-source": {
     "database-type": "mssql",
-    "connection-string": "@env('STORE_DB_CONNECTION_STRING')",
-    "options": {
-      "set-session-context": false
-    }
+    "connection-string": "@env('STORE_DB_CONNECTION_STRING')"
   },
   "runtime": {
-    "rest": {
-      "enabled": true,
-      "path": "/api",
-      "request-body-strict": false
-    },
-    "graphql": {
-      "enabled": false,
-      "path": "/graphql",
-      "allow-introspection": true
-    },
-    "mcp": {
-      "enabled": true,
-      "path": "/mcp"
-    },
+    "graphql": { "enabled": false },
+    "mcp": { "enabled": true },
     "host": {
-      "cors": {
-        "origins": [],
-        "allow-credentials": false
-      },
-      "authentication": {
-        "provider": "Unauthenticated"
-      },
+      "authentication": { "provider": "Unauthenticated" },
       "mode": "development"
-    },
-    "telemetry": {
-      "open-telemetry": {
-        "enabled": true,
-        "endpoint": "@env('OTEL_EXPORTER_OTLP_ENDPOINT')",
-        "headers": "@env('OTEL_EXPORTER_OTLP_HEADERS')",
-        "service-name": "@env('OTEL_SERVICE_NAME')"
-      }
     }
   },
-  "autoentities": {},
   "entities": {
     "Category": {
       "description": "Product categories",
-      "source": {
-        "object": "dbo.Categories",
-        "type": "table"
-      },
-      "graphql": {
-        "enabled": true,
-        "type": {
-          "singular": "Category",
-          "plural": "Categories"
-        }
-      },
-      "rest": {
-        "enabled": true
-      },
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [
-            {
-              "action": "read"
-            }
-          ]
-        }
-      ]
+      "source": "dbo.Categories",
+      "permissions": [{ "role": "anonymous", "actions": ["read"] }]
     },
     "Product": {
       "description": "Store products with price, description and category",
-      "source": {
-        "object": "dbo.ProductsDB",
-        "type": "table"
-      },
-      "graphql": {
-        "enabled": true,
-        "type": {
-          "singular": "Product",
-          "plural": "Products"
-        }
-      },
-      "rest": {
-        "enabled": true
-      },
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [
-            {
-              "action": "read"
-            }
-          ]
-        }
-      ]
+      "source": "dbo.ProductsDB",
+      "permissions": [{ "role": "anonymous", "actions": ["read"] }]
     },
     "Order": {
       "description": "Customer orders with date and total sum",
-      "source": {
-        "object": "dbo.Orders",
-        "type": "table"
-      },
-      "graphql": {
-        "enabled": true,
-        "type": {
-          "singular": "Order",
-          "plural": "Orders"
-        }
-      },
-      "rest": {
-        "enabled": true
-      },
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [
-            {
-              "action": "read"
-            }
-          ]
-        }
-      ]
+      "source": "dbo.Orders",
+      "permissions": [{ "role": "anonymous", "actions": ["read"] }]
     },
     "OrderItem": {
       "description": "Line items linking orders to products",
-      "source": {
-        "object": "dbo.OrderItems",
-        "type": "table"
-      },
-      "graphql": {
-        "enabled": true,
-        "type": {
-          "singular": "OrderItem",
-          "plural": "OrderItems"
-        }
-      },
-      "rest": {
-        "enabled": true
-      },
-      "permissions": [
-        {
-          "role": "anonymous",
-          "actions": [
-            {
-              "action": "read"
-            }
-          ]
-        }
-      ]
+      "source": "dbo.OrderItems",
+      "permissions": [{ "role": "anonymous", "actions": ["read"] }]
     },
     "User": {
       "description": "Store users (password excluded)",
-      "source": {
-        "object": "dbo.Users",
-        "type": "table"
-      },
-      "graphql": {
-        "enabled": true,
-        "type": {
-          "singular": "User",
-          "plural": "Users"
-        }
-      },
-      "rest": {
-        "enabled": true
-      },
+      "source": "dbo.Users",
       "permissions": [
         {
           "role": "anonymous",
-          "actions": [
-            {
-              "action": "read",
-              "fields": {
-                "exclude": [
-                  "Password"
-                ]
-              }
-            }
-          ]
+          "actions": [{ "action": "read", "fields": { "exclude": ["Password"] } }]
         }
       ]
     }

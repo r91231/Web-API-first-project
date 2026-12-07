@@ -44,7 +44,7 @@ namespace WebApi.Controllers
         {
             Order order = _mapper.Map<Order>(orderDTORequest);
         
-            Order post = await _orderService.AddOrder(order);
+            Order? post = await _orderService.AddOrder(order);
             if (post == null)
                 return BadRequest();
             _logger.LogInformation($"--Added Order number {order.Id} by {order.UserId}--");
