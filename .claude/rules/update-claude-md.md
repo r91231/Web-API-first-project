@@ -1,6 +1,12 @@
 # Keep CLAUDE.md Up to Date
 
-After you make an important change to the project, update [CLAUDE.md](../../CLAUDE.md) in the same task so it stays accurate.
+This rule always applies. At the end of **every** task that changes files in the project, before you write your final summary, you must:
+
+1. Review all the changes made in the task against the list below.
+2. If any change is important, update [CLAUDE.md](../../CLAUDE.md) in the same task, so it stays accurate. Don't wait for the user to ask.
+3. In your final summary, always state the result: either what you changed in CLAUDE.md, or "CLAUDE.md: no update needed" with a short reason.
+
+Never skip this check, even when the task is large, has many steps, or was mainly about something else (e.g. writing tests).
 
 ## What counts as an important change
 
@@ -23,6 +29,6 @@ After you make an important change to the project, update [CLAUDE.md](../../CLAU
 
 - Write in summary form: one or two short lines per change, stating only the essential fact (what exists, where, and how to use it).
 - No long explanations, examples, code blocks or step-by-step instructions; link to the relevant file instead.
-- Edit the relevant existing section instead of appending a new one; add a section only when nothing fits.
+- Edit the relevant existing section instead of appending a new one; add a section only when nothing fits. A new project or layer (e.g. a test project) gets its own short section.
+- Include facts someone needs to use the change on another machine (hard-coded server names, required local services, setup steps).
 - Remove or correct anything the change made outdated, so the file stays short.
-- Mention the CLAUDE.md update in your summary to the user.
