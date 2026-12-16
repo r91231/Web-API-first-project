@@ -1,0 +1,44 @@
+/* Home page: registration and login forms */
+
+.forms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.password-strength {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.password-strength progress {
+    flex: 1;
+    height: 10px;
+    appearance: none;
+    border: none;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: var(--color-border);
+}
+
+.password-strength progress::-webkit-progress-bar {
+    background-color: var(--color-border);
+}
+
+.password-strength progress::-webkit-progress-value {
+    background-color: #16a34a;
+    transition: width 0.3s;
+}
+
+.password-strength progress::-moz-progress-bar {
+    background-color: #16a34a;
+}
+
+.new-user-link {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+}

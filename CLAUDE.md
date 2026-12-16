@@ -12,7 +12,7 @@ dotnet run --project WebApi                      # http://localhost:5222 (profil
 dotnet run --project WebApi --launch-profile https   # https://localhost:7144
 ```
 
-In Development, Swagger UI is at `/swagger` (backed by `/openapi/v1.json`). Static front-end pages are served from `WebApi/wwwroot` (`Home.html`, `login.html`). `WebApi/WebApi.http` holds sample requests.
+In Development, Swagger UI is at `/swagger` (backed by `/openapi/v1.json`). Static front-end pages are served from `WebApi/wwwroot` (`Home.html`, `login.html`); styles are in `wwwroot/css/` (shared `site.css` plus one file per page, no inline `<style>`). `WebApi/WebApi.http` holds sample requests.
 
 ```bash
 dotnet test WebApi.slnx                                 # all tests

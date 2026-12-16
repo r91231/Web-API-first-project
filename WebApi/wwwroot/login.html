@@ -1,30 +1,40 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
     <meta charset="utf-8" />
-    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>אזור אישי</title>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/login.css" />
     <script src="LogIn.js" defer></script>
-    <style></style>
 </head>
 <body>
-    <div>✅</div>
-    <p id="welcome"></p>
-    <button onclick="displayDitails()">to update details</button>
-    <div class="updateDetails" style="display:none">
-        <label for="update_email">מייל</label>
-        <input id="update_email" type="email" />
-        <br><br>
-        <label for="update_password">סיסמה</label>
-        <input id="update_password" type="text" />
-        <br><br>
-        <label for="update_firstName">שם פרטי</label>
-        <input id="update_firstName" type="text" />
-        <br><br>
-        <label for="update_lastName">שם משפחה</label>
-        <input id="update_lastName" type="text" />
-        <br><br>
-        <button onclick="updateDetails()">עדכן</button>
-    </div>
-    
+    <main class="page">
+        <section class="card welcome-card">
+            <div class="success-icon">✅</div>
+            <p id="welcome" class="welcome-message"></p>
+            <button class="secondary" onclick="displayDitails()">to update details</button>
+
+            <div class="updateDetails" style="display:none">
+                <div class="form-group">
+                    <label for="update_email">מייל</label>
+                    <input id="update_email" type="email" />
+                </div>
+                <div class="form-group">
+                    <label for="update_password">סיסמה</label>
+                    <input id="update_password" type="text" />
+                </div>
+                <div class="form-group">
+                    <label for="update_firstName">שם פרטי</label>
+                    <input id="update_firstName" type="text" />
+                </div>
+                <div class="form-group">
+                    <label for="update_lastName">שם משפחה</label>
+                    <input id="update_lastName" type="text" />
+                </div>
+                <button class="full-width" onclick="updateDetails()">עדכן</button>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

@@ -1,44 +1,53 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
     <meta charset="utf-8" />
-    <title></title>
-    <style>
-        body {
-            direction: rtl;
-            background-color: deeppink;
-            margin: 20px;
-        }
-    </style>
-<script src = "Home.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>הרשמה והתחברות</title>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <script src="Home.js" defer></script>
 </head>
-
 <body>
-    <label for="email">מייל</label>
-    <input required id="email" type = "email"/>
-    <br><br>
-    <label for="password">סיסמה</label>
-    <input required id="password" type="password"/>
-    <br><br>
-    <label for="firstName">שם פרטי</label>
-    <input required id="firstName" type = "text"/>
-    <br><br>
-    <label for="lastName">שם משפחה</label>
-    <input required id="lastName" type = "text"/>
-    <br><br>
-    <button onclick = "strongPassword()">חוזק סיסמה</button>
-    <progress id = "strongPass" value = "0" max = "4"></progress>
-    <button onclick = "signIn()">רישום</button>
-    <br><br>
-    <br><br>
-    <label for="login_email">מייל</label>
-    <input required id="login_email" type = "email"/>
-    <br><br>
-    <label for="login_password">סיסמה</label>
-    <input required id="login_password" type="password"/>
-    <br><br>
-    <button onclick = "logIn()">התחברות</button>
-    <br><br>
-    <a href = "">משתמש חדש</a>
+    <main class="page forms">
+        <section class="card">
+            <h2 class="card-title">רישום</h2>
+            <div class="form-group">
+                <label for="email">מייל</label>
+                <input required id="email" type="email" />
+            </div>
+            <div class="form-group">
+                <label for="password">סיסמה</label>
+                <input required id="password" type="password" />
+            </div>
+            <div class="form-group">
+                <label for="firstName">שם פרטי</label>
+                <input required id="firstName" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="lastName">שם משפחה</label>
+                <input required id="lastName" type="text" />
+            </div>
+            <div class="password-strength">
+                <button class="secondary" onclick="strongPassword()">חוזק סיסמה</button>
+                <progress id="strongPass" value="0" max="4"></progress>
+            </div>
+            <button class="full-width" onclick="signIn()">רישום</button>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">התחברות</h2>
+            <div class="form-group">
+                <label for="login_email">מייל</label>
+                <input required id="login_email" type="email" />
+            </div>
+            <div class="form-group">
+                <label for="login_password">סיסמה</label>
+                <input required id="login_password" type="password" />
+            </div>
+            <button class="full-width" onclick="logIn()">התחברות</button>
+            <a class="new-user-link" href="">משתמש חדש</a>
+        </section>
+    </main>
 </body>
 </html>
