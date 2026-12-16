@@ -18,6 +18,7 @@ In Development, Swagger UI is at `/swagger` (backed by `/openapi/v1.json`). Stat
 dotnet test WebApi.slnx                                 # all tests
 dotnet test WebApi.slnx --filter Category=Unit          # unit only (no DB needed)
 dotnet test WebApi.slnx --filter Category=Integration   # needs local SQL Server
+dotnet test WebApi.slnx --filter "FullyQualifiedName~UsersControllerUnitTests"   # one class (or a full method name)
 ```
 
 ## Tests
@@ -25,7 +26,7 @@ dotnet test WebApi.slnx --filter Category=Integration   # needs local SQL Server
 - `Tests/` is one flat xUnit project (xunit, Moq, Moq.EntityFrameworkCore) referencing Repositories, Services and WebApi. Follow the [xunit skill](.claude/skills/xuit/SKILL.md) when writing tests.
 - **Unit tests:** every repository, service and controller has a `<Name>UnitTests` class marked `[Trait("Category", "Unit")]`. Repositories mock `StoreDBContext` with Moq.EntityFrameworkCore, services mock their repository, controllers mock their service and use the real `AutoMapping` profile (`TestData.CreateMapper()`).
 - **Integration tests:** only repositories have `<Name>IntegrationTests`, marked `[Trait("Category", "Integration")]`. Each test class gets a fresh [DatabaseFixture](Tests/DatabaseFixture.cs) in its constructor and disposes it in `Dispose()`.
-- `DatabaseFixture` creates a throwaway `StoreDB_Test_<guid>` database with `EnsureCreated()` (schema comes from the EF model, not the real DB) and drops it afterwards. The server name is hard-coded there (Windows auth), not read from `appsettings.json`. An aborted run can leave a test database behind.
+- `DatabaseFixture` creates a throwaway `StoreDB_Test_<guid>` database with `EnsureCreated()` (schema comes from the EF model, not the real DB) and drops it afterwards. The server name is hard-coded there (`DESKTOP-JC2M436`, Windows auth), not read from `appsettings.json`; change it to run on another machine. An aborted run can leave a test database behind.
 - Shared entity builders and helpers (`CreatePasswordResult`, `CreateMapper`) are in [Tests/TestData.cs](Tests/TestData.cs); reuse them rather than building entities inline.
 
 ## Architecture
@@ -41,11 +42,15 @@ DTOs (records) is referenced only by WebApi
 ```
 
 - **Controllers never see the DB context.** Each feature has an `IXRepository`/`XRepository` and `IXService`/`XService` pair; services are mostly thin pass-throughs to repositories. Every new pair must be registered in [WebApi/Program.cs](WebApi/Program.cs) (all registrations, including `StoreDBContext`, use `Transient` lifetime).
-- **DTO mapping happens only in controllers**, via AutoMapper. All maps live in [WebApi/AutoMapping.cs](WebApi/AutoMapping.cs). DTOs are positional `record`s, so computed members (e.g. `ProductDTO.CategoryName`, `OrderItemDTOResponse.ProductName`) are mapped with `ForCtorParam`, which requires the related navigation property to be loaded (`Include`) in the repository query.
-- Request/response DTOs are split where they differ (`UserDTORequest`/`UserDTOResponse`, `OrderDTORequest`/`OrderDTOResponse`).
-- **Database:** SQL Server, database-first. `StoreDBContext` and entities were scaffolded with EF Core Power Tools (`Repositories/efpt.config.json`); there are no migrations. The only connection string is `ConnectionStrings:Home` in `appsettings.json` (`StoreDBContext` has no `OnConfiguring`, so it always uses the options it's given). Column names are snake-ish (`Category_Name`, `User_Id`, table `ProductsDB`) and mapped in `OnModelCreating`. The `Orders → Users` foreign key (`FK_Orders_Users`) is mapped there by hand, without navigation properties, so an order needs an existing user.
-- **Password strength** uses `zxcvbn-core` via `StrongPasswordService`. `UsersController` compares the score against the `StrongPasswordScore` config section (`User` / `Developer` keys) on create; update uses a hard-coded threshold.
-- **Logging:** NLog (`builder.Host.UseNLog()`), configured in [WebApi/nlog.config](WebApi/nlog.config). Info+ goes to daily files under `Logging/` (absolute path `D:\יד\API\WebApi\Logging\`), Error+ is emailed via MailKit. Controllers log through injected `ILogger<T>`.
+- **DTO mapping happens only in controllers**, via AutoMapper. All maps live in [WebApi/AutoMapping.cs](WebApi/AutoMapping.cs). DTOs are positional `record`s, so computed members  are mapped with `ForCtorParam`, which requires the related navigation property to be loaded (`Include`) in the repository query.
+- Request/response DTOs are split where they differ.
+- **Database:** SQL Server, database-first. `StoreDBContext` and entities were scaffolded with EF Core Power Tools (`Repositories/efpt.config.json`); there are no migrations. The only connection string is `ConnectionStrings:Home` in `appsettings.json` . Column names are snake-ish (`Category_Name`, `User_Id`, table `ProductsDB`) and mapped in `OnModelCreating`.
+- **Async/await:** every database call is async through all layers, using EF Core's async methods.
+  - Repositories and services return `Task<T>`, or a plain `Task` when there's nothing to return. Services `await` the repository call rather than returning its `Task` directly.
+  - Controllers return `Task<ActionResult<DTO>>`. Exceptions: `UsersController.Get(int)` returns `Task<UserDTOResponse>` (no `ActionResult`), and `StrongPasswordController` is synchronous, because the zxcvbn check uses no database.
+  - "Not found" comes back as a `Task` whose result is `null`, even where the return type isn't marked nullable (only `OrderService.AddOrder` returns `Task<Order?>`). Controllers check for `null` and return the right status.
+- **Password strength** uses `zxcvbn-core` via `StrongPasswordService`. 
+- **Logging:** NLog (`builder.Host.UseNLog()`), configured in [WebApi/nlog.config](WebApi/nlog.config). Info+ goes to daily files under `Logging/`, Error+ is emailed via MailKit. Controllers log through injected `ILogger<T>`.
 
 ## Data API builder (MCP)
 

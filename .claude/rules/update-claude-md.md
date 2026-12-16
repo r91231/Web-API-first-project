@@ -10,6 +10,7 @@ Never skip this check, even when the task is large, has many steps, or was mainl
 
 ## What counts as an important change
 
+- Any change or addition that affects the project's architecture or structure (how the layers, projects or folders are organized, or how they depend on and talk to each other).
 - New or removed projects, layers, or folders (e.g. a new test project).
 - New architectural patterns or conventions (e.g. a new base class, middleware, error-handling approach).
 - Changes to how the app is built, run, configured or deployed (commands, launch profiles, ports, config sections, connection strings).
@@ -21,6 +22,7 @@ Never skip this check, even when the task is large, has many steps, or was mainl
 ## What does not belong in CLAUDE.md
 
 - Routine changes: a single new endpoint, DTO, or bug fix that follows existing patterns.
+- Small test changes: new or changed test methods or test classes, new test cases, or fixes to existing tests. Update the Tests section only for a fundamental change, such as a new test project, a new kind of test (e.g. end-to-end), a new mocking or test-database approach, or a change to how tests are run.
 - Details that are obvious from reading the code.
 - Change history or dates (git already records that).
 - Secrets, passwords or connection-string values.
