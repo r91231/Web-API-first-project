@@ -13,4 +13,5 @@ public partial class User
     public string Password { get; set; }
     public string FirstName { get; set; }
     public string LastName { get; set; }
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }

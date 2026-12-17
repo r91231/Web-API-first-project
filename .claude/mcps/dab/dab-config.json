@@ -6,7 +6,18 @@
   },
   "runtime": {
     "graphql": { "enabled": false },
-    "mcp": { "enabled": true },
+    "mcp": {
+      "enabled": true,
+      "dml-tools": {
+        "describe-entities": true,
+        "read-records": true,
+        "aggregate-records": true,
+        "create-record": false,
+        "update-record": false,
+        "delete-record": false,
+        "execute-entity": false
+      }
+    },
     "host": {
       "authentication": { "provider": "Unauthenticated" },
       "mode": "development"

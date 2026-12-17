@@ -28,11 +28,7 @@
       "PowerShell(git push *)",
       "Edit(/WebApi/appsettings*.json)",
       "Edit(/.mcp.json)",
-      "Edit(/.claude/mcps/dab/dab-config.json)",
-      "mcp__store-db__create_record",
-      "mcp__store-db__update_record",
-      "mcp__store-db__delete_record",
-      "mcp__store-db__execute_entity"
+      "Edit(/.claude/mcps/dab/dab-config.json)"
     ],
     "deny": [
       "Read(**/.env)",
@@ -44,7 +40,15 @@
       "Bash(rm -rf *)",
       "PowerShell(git push --force *)",
       "PowerShell(git reset --hard *)",
-      "PowerShell(Remove-Item -Recurse *)"
+      "PowerShell(Remove-Item -Recurse *)",
+      "mcp__store-db__create_record",
+      "mcp__store-db__update_record",
+      "mcp__store-db__delete_record",
+      "mcp__store-db__execute_entity",
+      "Bash(sqlcmd:*)",
+      "Bash(osql:*)",
+      "PowerShell(sqlcmd:*)",
+      "PowerShell(osql:*)"
     ]
   }
 }
