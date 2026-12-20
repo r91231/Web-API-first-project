@@ -22,11 +22,7 @@ namespace Repositories
         }
         public async Task<User> GetUser(LogInUser logInUser)
         {
-            // SQL Server compares text case-insensitively, so the exact password match is checked in memory.
-            List<User> candidates = await _context.Users
-                .Where(u => u.Email == logInUser.Email && u.Password == logInUser.Password)
-                .ToListAsync();
-            return candidates.FirstOrDefault(u => string.Equals(u.Password, logInUser.Password, StringComparison.Ordinal));
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email == logInUser.Email && u.Password == logInUser.Password);
         }
 
         public async Task UpdateUser(int id, User updateUserDetails)

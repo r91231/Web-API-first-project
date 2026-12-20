@@ -6,7 +6,7 @@ const update_password = document.querySelector("#update_password")
 const update_firstName = document.querySelector("#update_firstName")
 const update_lastName = document.querySelector("#update_lastName")
 update_email.value = CurrentUser.email
-update_password.value = CurrentUser.password
+// update_password.value = "..."
 update_firstName.value = CurrentUser.firstName
 update_lastName.value = CurrentUser.lastName
 

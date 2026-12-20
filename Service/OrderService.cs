@@ -17,9 +17,6 @@ namespace Services
 
         public async Task<Order?> AddOrder(Order order)
         {
-            if (!await UserExists(order.UserId) || !await AllProductsExist(order))
-                return null;
-
             return await _orderRepository.AddOrder(order);
         }
 
@@ -33,9 +30,6 @@ namespace Services
             return await _userRepository.GetUser(userId) != null;
         }
 
-        private Task<bool> AllProductsExist(Order order)
-        {
-            return _productRepository.AllProductsExist(order.OrderItems.Select(item => item.ProductId));
-        }
+
     }
 }

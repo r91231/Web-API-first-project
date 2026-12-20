@@ -1,0 +1,6 @@
+2026-12-20 00:15:23.6698|INFO|WebApi.Controllers.UsersController|--Login attemped User, with email ruti7191231@gmail.com--
+2026-12-20 00:26:10.1685|INFO|WebApi.Controllers.UsersController|--Login attemped User, with email ruti7191231@gmail.com--
+2026-12-20 00:33:40.9331|INFO|WebApi.Controllers.UsersController|--Login attemped User, with email ruti7191231@gmail.com--
+2026-12-20 00:35:06.0682|INFO|WebApi.Controllers.UsersController|--Login attemped User, with email ruti7191231@gmail.com--
+2026-12-20 00:36:22.1940|INFO|WebApi.Controllers.UsersController|--Login attemped User, with email ruti7191231@gmail.com--
+2026-12-20 00:36:22.1940|INFO|WebApi.Controllers.UsersController|--Login attemped User, with email ruti7191231@gmail.com--

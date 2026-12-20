@@ -32,11 +32,6 @@ namespace Repositories
             return product;
         }
 
-        public async Task<bool> AllProductsExist(IEnumerable<int> productIds)
-        {
-            List<int> distinctIds = productIds.Distinct().ToList();
-            int existingCount = await _context.ProductsDbs.CountAsync(product => distinctIds.Contains(product.Id));
-            return existingCount == distinctIds.Count;
-        }
+        
     }
 }
