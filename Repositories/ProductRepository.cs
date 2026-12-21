@@ -31,7 +31,5 @@ namespace Repositories
             ProductsDb product = await _context.ProductsDbs.Include(product=>product.Category).FirstOrDefaultAsync(p=>p.Id==id);
             return product;
         }
-
-        
     }
 }

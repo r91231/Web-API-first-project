@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Microsoft.Extensions.Logging;
 using Repositories;
 namespace Services
 {
@@ -7,17 +8,42 @@ namespace Services
         private readonly IOrderRepository _orderRepository;
         private readonly IUserRepository _userRepository;
         private readonly IProductRepository _productRepository;
+        ILogger<OrderService> _logger;
 
-        public OrderService(IOrderRepository orderRepository, IUserRepository userRepository, IProductRepository productRepository)
+        public OrderService(IOrderRepository orderRepository, IUserRepository userRepository, IProductRepository productRepository,ILogger<OrderService> logger)
         {
             _orderRepository = orderRepository;
             _userRepository = userRepository;
             _productRepository = productRepository;
+            _logger = logger;
         }
 
         public async Task<Order?> AddOrder(Order order)
         {
-            return await _orderRepository.AddOrder(order);
+            try
+            {
+                decimal totalPrice = 0;
+                foreach (var item in order.OrderItems)
+                {
+                    var product = await _productRepository.GetProduct(item.ProductId);
+                    if (product == null)
+                    {
+                        throw new Exception("Try to create order with products that not exist");
+                    }
+                    totalPrice += product.Price * item.Quentity;
+                }
+                if (order.TotalSum != totalPrice)
+                {
+                    _logger.LogError("Try to create order with price that not correct");
+                    order.TotalSum = totalPrice;
+                }
+                return await _orderRepository.AddOrder(order);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex.Message);
+                throw (ex);
+            }
         }
 
         public async Task<Order> GetOrder(int id)
