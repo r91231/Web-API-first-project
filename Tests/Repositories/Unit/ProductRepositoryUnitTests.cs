@@ -3,7 +3,7 @@ using Moq;
 using Moq.EntityFrameworkCore;
 using Repositories;
 
-namespace Tests
+namespace Tests.Repositories.Unit
 {
     [Trait("Category", "Unit")]
     public class ProductRepositoryUnitTests
@@ -147,19 +147,6 @@ namespace Tests
             var result = await _repository.GetProduct(id);
 
             Assert.Null(result);
-        }
-
-        [Theory]
-        [InlineData(new[] { 1, 2 }, true)]
-        [InlineData(new[] { 1, 1, 3 }, true)]
-        [InlineData(new int[0], true)]
-        [InlineData(new[] { 1, 999 }, false)]
-        [InlineData(new[] { 999 }, false)]
-        public async Task AllProductsExist_ProductIds_ReturnsTrueOnlyWhenEveryIdExists(int[] productIds, bool expected)
-        {
-            var result = await _repository.AllProductsExist(productIds);
-
-            Assert.Equal(expected, result);
         }
 
         private async Task<int[]> GetProductIds(

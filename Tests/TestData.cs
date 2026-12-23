@@ -1,5 +1,7 @@
 using AutoMapper;
 using Entities;
+using Microsoft.Extensions.Logging;
+using Moq;
 using WebApi;
 using Zxcvbn;
 
@@ -81,6 +83,19 @@ namespace Tests
             };
         }
 
+        public static Rating CreateRating(string? referer = "http://localhost/Home.html", string? userAgent = "TestAgent")
+        {
+            return new Rating
+            {
+                Host = "localhost",
+                Method = "GET",
+                Path = "/users",
+                Referer = referer,
+                UserAgent = userAgent,
+                RecordDate = new DateTime(2026, 1, 1)
+            };
+        }
+
         /// <summary>
         /// zxcvbn's <see cref="Result.Score"/> has a non-public setter, so it is set through reflection.
         /// </summary>
@@ -97,6 +112,19 @@ namespace Tests
         {
             var configuration = new MapperConfiguration(config => config.AddProfile<AutoMapping>());
             return configuration.CreateMapper();
+        }
+
+        /// <summary>Verifies how many errors containing <paramref name="messagePart"/> were logged.</summary>
+        public static void VerifyErrorsLogged<T>(this Mock<ILogger<T>> loggerMock, Times times, string messagePart = "")
+        {
+            loggerMock.Verify(
+                l => l.Log(
+                    LogLevel.Error,
+                    It.IsAny<EventId>(),
+                    It.Is<It.IsAnyType>((state, _) => state!.ToString()!.Contains(messagePart)),
+                    It.IsAny<Exception?>(),
+                    It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
+                times);
         }
     }
 }

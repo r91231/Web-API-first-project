@@ -1,6 +1,6 @@
 using Services;
 
-namespace Tests
+namespace Tests.Services
 {
     [Trait("Category", "Unit")]
     public class StrongPasswordServiceUnitTests

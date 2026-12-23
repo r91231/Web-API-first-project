@@ -1,6 +1,6 @@
 using Repositories;
 
-namespace Tests
+namespace Tests.Repositories.Integration
 {
     [Trait("Category", "Integration")]
     public class CategoryRepositoryIntegrationTests : IDisposable

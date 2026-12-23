@@ -6,14 +6,12 @@ namespace Services
     public class OrderService:IOrderService
     {
         private readonly IOrderRepository _orderRepository;
-        private readonly IUserRepository _userRepository;
         private readonly IProductRepository _productRepository;
         ILogger<OrderService> _logger;
 
-        public OrderService(IOrderRepository orderRepository, IUserRepository userRepository, IProductRepository productRepository,ILogger<OrderService> logger)
+        public OrderService(IOrderRepository orderRepository, IProductRepository productRepository, ILogger<OrderService> logger)
         {
             _orderRepository = orderRepository;
-            _userRepository = userRepository;
             _productRepository = productRepository;
             _logger = logger;
         }
@@ -42,7 +40,7 @@ namespace Services
             catch (Exception ex)
             {
                 _logger.LogError(ex.Message);
-                throw (ex);
+                throw;
             }
         }
 
@@ -50,12 +48,5 @@ namespace Services
         {
             return await _orderRepository.GetOrder(id);
         }
-
-        private async Task<bool> UserExists(int userId)
-        {
-            return await _userRepository.GetUser(userId) != null;
-        }
-
-
     }
 }

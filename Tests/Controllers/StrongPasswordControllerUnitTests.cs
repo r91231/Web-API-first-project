@@ -3,7 +3,7 @@ using Moq;
 using Services;
 using WebApi.Controllers;
 
-namespace Tests
+namespace Tests.Controllers
 {
     [Trait("Category", "Unit")]
     public class StrongPasswordControllerUnitTests

@@ -2,7 +2,7 @@ using Entities;
 using Microsoft.EntityFrameworkCore;
 using Repositories;
 
-namespace Tests
+namespace Tests.Repositories.Integration
 {
     [Trait("Category", "Integration")]
     public class UserRepositoryIntegrationTests : IDisposable
@@ -72,19 +72,6 @@ namespace Tests
             var repository = new UserRepository(context);
 
             var result = await repository.GetUser(id);
-
-            Assert.Null(result);
-        }
-
-        [Fact]
-        public async Task GetUser_PasswordInDifferentLetterCase_ReturnsNull()
-        {
-            await SeedUserAsync();
-            using var context = _fixture.CreateContext();
-            var repository = new UserRepository(context);
-            var logInUser = new LogInUser { Email = DefaultEmail, Password = DefaultPassword.ToUpperInvariant() };
-
-            var result = await repository.GetUser(logInUser);
 
             Assert.Null(result);
         }

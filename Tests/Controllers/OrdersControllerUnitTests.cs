@@ -6,7 +6,7 @@ using Moq;
 using Services;
 using WebApi.Controllers;
 
-namespace Tests
+namespace Tests.Controllers
 {
     [Trait("Category", "Unit")]
     public class OrdersControllerUnitTests
@@ -41,13 +41,13 @@ namespace Tests
         }
 
         [Fact]
-        public async Task GetOrder_NonExistingId_ReturnsNoContent()
+        public async Task GetOrder_NonExistingId_ReturnsNotFound()
         {
             _serviceMock.Setup(s => s.GetOrder(It.IsAny<int>())).ReturnsAsync((Order)null!);
 
             var result = await _controller.Get(999);
 
-            Assert.IsType<NoContentResult>(result.Result);
+            Assert.IsType<NotFoundResult>(result.Result);
         }
 
         [Fact]
@@ -87,6 +87,16 @@ namespace Tests
             var result = await _controller.Post(CreateOrderRequest());
 
             Assert.IsType<BadRequestResult>(result.Result);
+        }
+
+        [Fact]
+        public async Task Post_ServiceThrows_ReturnsNotFound()
+        {
+            _serviceMock.Setup(s => s.AddOrder(It.IsAny<Order>())).ThrowsAsync(new Exception());
+
+            var result = await _controller.Post(CreateOrderRequest());
+
+            Assert.IsType<NotFoundResult>(result.Result);
         }
 
         private static OrderDTORequest CreateOrderRequest()

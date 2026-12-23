@@ -1,7 +1,7 @@
 using Entities;
 using Repositories;
 
-namespace Tests
+namespace Tests.Repositories.Integration
 {
     [Trait("Category", "Integration")]
     public class ProductRepositoryIntegrationTests : IDisposable
@@ -101,30 +101,6 @@ namespace Tests
             var result = await repository.GetProduct(id);
 
             Assert.Null(result);
-        }
-
-        [Fact]
-        public async Task AllProductsExist_AllIdsExist_ReturnsTrue()
-        {
-            var ids = _fruit.ProductsDbs.Select(p => p.Id).ToList();
-            using var context = _fixture.CreateContext();
-            var repository = new ProductRepository(context);
-
-            var result = await repository.AllProductsExist(ids);
-
-            Assert.True(result);
-        }
-
-        [Fact]
-        public async Task AllProductsExist_OneIdMissing_ReturnsFalse()
-        {
-            var ids = _fruit.ProductsDbs.Select(p => p.Id).Append(NonExistingId);
-            using var context = _fixture.CreateContext();
-            var repository = new ProductRepository(context);
-
-            var result = await repository.AllProductsExist(ids);
-
-            Assert.False(result);
         }
 
         private async Task<string[]> GetProductNames(

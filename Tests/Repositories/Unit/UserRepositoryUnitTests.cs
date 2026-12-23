@@ -4,7 +4,7 @@ using Moq;
 using Moq.EntityFrameworkCore;
 using Repositories;
 
-namespace Tests
+namespace Tests.Repositories.Unit
 {
     [Trait("Category", "Unit")]
     public class UserRepositoryUnitTests

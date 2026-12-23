@@ -28,7 +28,8 @@
       "PowerShell(git push *)",
       "Edit(/WebApi/appsettings*.json)",
       "Edit(/.mcp.json)",
-      "Edit(/.claude/mcps/dab/dab-config.json)"
+      "Edit(/.claude/mcps/dab/dab-config.json)",
+      "Edit(/.claude/settings.json)"
     ],
     "deny": [
       "Read(**/.env)",
@@ -49,6 +50,21 @@
       "Bash(osql:*)",
       "PowerShell(sqlcmd:*)",
       "PowerShell(osql:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/confirm-test-changes.sh\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   }
 }

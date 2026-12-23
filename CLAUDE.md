@@ -23,8 +23,8 @@ dotnet test WebApi.slnx --filter "FullyQualifiedName~UsersControllerUnitTests"  
 
 ## Tests
 
-- `Tests/` is one flat xUnit project (xunit, Moq, Moq.EntityFrameworkCore) referencing Repositories, Services and WebApi. Follow the [xunit skill](.claude/skills/xuit/SKILL.md) when writing tests.
-- **Unit tests:** every repository, service and controller has a `<Name>UnitTests` class marked `[Trait("Category", "Unit")]`. Repositories mock `StoreDBContext` with Moq.EntityFrameworkCore, services mock their repository, controllers mock their service and use the real `AutoMapping` profile (`TestData.CreateMapper()`).
+- `Tests/` is one xUnit project (xunit, Moq, Moq.EntityFrameworkCore) referencing Repositories, Services and WebApi. Test classes are in a folder per layer (`Repositories/` is split into `Unit/` and `Integration/`), with a matching namespace; shared helpers are at its root. Follow the [xunit skill](.claude/skills/xuit/SKILL.md) when writing tests.
+- **Unit tests:** every repository, service, controller and middleware has a `<Name>UnitTests` class marked `[Trait("Category", "Unit")]`. Repositories mock `StoreDBContext` with Moq.EntityFrameworkCore, services mock their repository, controllers mock their service and use the real `AutoMapping` profile (`TestData.CreateMapper()`). Exception: repositories that use raw ADO.NET instead of the context have integration tests only.
 - **Integration tests:** only repositories have `<Name>IntegrationTests`, marked `[Trait("Category", "Integration")]`. Each test class gets a fresh [DatabaseFixture](Tests/DatabaseFixture.cs) in its constructor and disposes it in `Dispose()`.
 - `DatabaseFixture` creates a throwaway `StoreDB_Test_<guid>` database with `EnsureCreated()` (schema comes from the EF model, not the real DB) and drops it afterwards. The server name is hard-coded there (`DESKTOP-JC2M436`, Windows auth), not read from `appsettings.json`; change it to run on another machine. An aborted run can leave a test database behind.
 - Shared entity builders and helpers (`CreatePasswordResult`, `CreateMapper`) are in [Tests/TestData.cs](Tests/TestData.cs); reuse them rather than building entities inline.
@@ -60,6 +60,7 @@ DTOs (records) is referenced only by WebApi
 
 - **Rules** (`.claude/rules/`): [clean-code.md](.claude/rules/clean-code.md) (coding standards), [update-claude-md.md](.claude/rules/update-claude-md.md) (mandatory check at the end of every task that changes files: record important changes here, briefly, and report the result).
 - **Skills** (`.claude/skills/`): [add-endpoint](.claude/skills/add-endpoint/SKILL.md) adds or changes an endpoint through all layers (Controller -> Service -> Repository), REST-style with AutoMapper; [xunit](.claude/skills/xuit/SKILL.md) gives xUnit best practices (`[Fact]`/`[Theory]`, separate `[ProjectName].Tests` project, `dotnet test`).
+- **Hooks** (`.claude/hooks/`, registered in [.claude/settings.json](.claude/settings.json)): any change to the tests requires the user's approval. Hooks are Bash scripts that need Git Bash and `jq` (`winget install jqlang.jq`).
 - **MCPs** ([.mcp.json](.mcp.json)): `store-db`, read-only DB access via Data API builder (see section above).
 
 ## Repo notes

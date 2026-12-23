@@ -30,11 +30,11 @@ namespace WebApi.Controllers
 
         // GET api/<OrdersController>/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<OrderDTOResponse>> Get([FromQuery]int id)
+        public async Task<ActionResult<OrderDTOResponse>> Get(int id)
         {
             Order order = await _orderService.GetOrder(id);
             if(order==null)
-                return NoContent();
+                return NotFound();
             return Ok(_mapper.Map<OrderDTOResponse>(order));
         }
 
@@ -43,13 +43,19 @@ namespace WebApi.Controllers
         public async Task<ActionResult<OrderDTOResponse>> Post([FromBody] OrderDTORequest orderDTORequest)
         {
             Order order = _mapper.Map<Order>(orderDTORequest);
-        
-            Order? post = await _orderService.AddOrder(order);
-            if (post == null)
-                return BadRequest();
-            _logger.LogInformation($"--Added Order number {order.Id} by {order.UserId}--");
-            OrderDTOResponse orderDTOResponse = _mapper.Map<OrderDTOResponse>(post);
-            return CreatedAtAction(nameof(Get), new { id = order.Id }, orderDTOResponse);
+            try{
+                Order? post = await _orderService.AddOrder(order);
+                if (post == null)
+                    return BadRequest();
+                _logger.LogInformation($"--Added Order number {order.Id} by {order.UserId}--");
+                OrderDTOResponse orderDTOResponse = _mapper.Map<OrderDTOResponse>(post);
+                return CreatedAtAction(nameof(Get), new { id = order.Id }, orderDTOResponse);
+            }
+            catch (Exception ex)
+            {
+                return NotFound();
+            }
+            
         }
     }
 }
