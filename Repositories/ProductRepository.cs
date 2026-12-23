@@ -13,6 +13,7 @@ namespace Repositories
         {
             _context = context;
         }
+        //The assignment asks for a product search with LINQ: filter by description, minimum and maximum price and category ids, page with Skip and Take, and return the total count with CountAsync
         public async Task<IEnumerable<ProductsDb>> GetProducts(string? name, string? desc, int?[] categoriesId, int? minPrice, int? maxPrice, int position, int skip)
         {
             var query = _context.ProductsDbs.Include(product => product.Category).Where(product =>

@@ -14,6 +14,7 @@ namespace WebApi.Controllers
             _strongPasswordService = strongPasswordService;
         }
         // POST api/<StrongPasswordController>
+        //The assignment asks controller actions to use DTOs (for example a PasswordScoreDto), not the plain model Result
         [HttpPost]
         public ActionResult<Result> Post([FromBody] string password)
         {    
