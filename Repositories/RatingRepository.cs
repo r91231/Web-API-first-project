@@ -17,6 +17,7 @@ namespace Repositories
             _context = context;
             _configuration = configuration;
         }
+        //The assignment asks all functions to use async/await: return Task<int> and await the calls (for example OpenAsync and ExecuteNonQueryAsync)
         public int AddRating(Rating rating)
         {
             // define INSERT query with parameters
